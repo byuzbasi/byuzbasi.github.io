@@ -213,19 +213,18 @@ def linear_system_geometry(
     reduction = rref(
         augmented, relative_tolerance=spaces.relative_tolerance
     )
-    coefficient_part = reduction.reduced[:, : matrix.shape[1]]
-    right_part = reduction.reduced[:, matrix.shape[1]]
-    zero_left_rows = np.all(
-        np.abs(coefficient_part) <= reduction.absolute_tolerance, axis=1
-    )
-    augmented_inconsistency = float(
-        np.max(np.abs(right_part[zero_left_rows]))
-        if np.any(zero_left_rows)
-        else 0.0
-    )
+    target_column = matrix.shape[1]
+    right_part = reduction.reduced[:, target_column]
+    coefficient_pivots = tuple(c for c in reduction.pivot_columns if c < target_column)
+    if coefficient_pivots != spaces.pivot_columns:
+        raise VectorSpaceValidationError(
+            "coefficient pivots differ between A and [A|b] at the chosen scales"
+        )
+    # An augmented pivot has already passed the input-scale tolerance.
+    reachable = target_column not in reduction.pivot_columns
+    augmented_inconsistency = 0.0 if reachable else 1.0
     left_coordinates = spaces.left_null_space_basis.T @ target
     left_certificate = _inf_norm_or_zero(left_coordinates)
-    reachable = augmented_inconsistency <= reduction.absolute_tolerance
 
     if not reachable:
         return LinearSystemGeometryResult(
@@ -241,11 +240,6 @@ def linear_system_geometry(
         )
 
     particular = np.zeros(matrix.shape[1], dtype=float)
-    coefficient_pivots = tuple(
-        column
-        for column in reduction.pivot_columns
-        if column < matrix.shape[1]
-    )
     for pivot_row, pivot_column in enumerate(coefficient_pivots):
         particular[pivot_column] = right_part[pivot_row]
     residual = _inf_norm_or_zero(matrix @ particular - target)

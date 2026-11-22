@@ -17,7 +17,7 @@
       <p class="authors">Prof. Dr. Zühal Küçükarslan Yüzbaşı ve Prof. Dr. Bahadır Yüzbaşı</p>
       <p class="intro">Kitaptaki uygulamaları bölüm sırasıyla bulun. Örnek girdileri inceleyin ve hesapları kendi bilgisayarınızda çalıştırın.</p>
       <div class="actions">
-        <a class="button" href="muhendisler-icin-lineer-cebir-kodlar-ve-veriler-v3.zip" download>Tüm kod ve verileri indir (ZIP v3)</a>
+        <a class="button" href="muhendisler-icin-lineer-cebir-kodlar-ve-veriler-v5.zip" download>Tüm kod ve verileri indir (ZIP v5)</a>
         <a href="KULLANIM.txt">Kurulum ve kullanım</a>
       </div>
     </div>
@@ -129,13 +129,18 @@ python3 lab_deneyleri.py 1 degistir</code></pre>
     }
   }
 }</code></pre></details>
-    <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum01_model_kurma.py</code></pre></details>
+    <details><summary>Sensör hesabını tekrarla</summary>
+      <p>İndirdiğin JSON dosyası modelin girdilerini içerir. Program aynı örneğin yerleşik girdileriyle çalışır. Sonuçları JSON olarak görmek için öğrenci ZIP’ini açtığın klasörde şu komutu çalıştır.</p>
+      <pre><code>python3 -B python/applications/python/bolum01_model_kurma.py --json</code></pre>
+      <p>Önce birinci sensörün 10 K, 5 kPa ve 20 yüzde puanlık değişime verdiği yanıtı ilk satırdan hesapla. Sonra çıktının <code>sensor_case</code> bölümünde ilk kanalı bul. <code>zero_corrected_output_v</code> alanında 0,81 V, <code>raw_output_v</code> alanında 1,01 V okumalısın. Aradaki 0,20 V hangi terimden geliyor?</p>
+      <a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#model">Aynı sensör modelini tarayıcıda dene</a>
+    </details>
   </div>
 </article><article id="bolum-02" class="chapter">
   <span class="number" aria-hidden="true">02</span>
   <div>
     <h3><a href="#bolum-02" aria-label="Bölüm 2 · Vektörler, Ölçüm ve Geometri">Vektörler, Ölçüm ve Geometri</a></h3>
-    <p>Rüzgâr altında drone hareketi ve örnek gerilim sinyalleri.</p>
+    <p>Rüzgâr altında hareket eden bir aracın yönünü ve hedefe uzaklığını hesaplayın. Gerilim örnekleriyle etkin değer (RMS) ve RMS hatayı karşılaştırın.</p>
     <div class="downloads">
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum02_vektor_geometri.py" download>bolum02_vektor_geometri.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-02.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
@@ -185,7 +190,13 @@ python3 lab_deneyleri.py 1 degistir</code></pre>
     }
   }
 }</code></pre></details>
-    <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum02_vektor_geometri.py</code></pre></details>
+    <details><summary>Hareket ve ölçüm örneklerini çalıştır</summary>
+      <p>Öğrenci ZIP’ini açın. Arşivin kök klasöründe aşağıdaki komutu çalıştırın. İndirilebilir veri dosyası hareket ve gerilim örneklerinin girdilerini gösterir. Betik aynı girdileri kendi içinde tanımlar. <code>--json</code> seçeneği hesaplanan sonuçları da yazdırır.</p>
+      <pre><code>python3 -B python/applications/python/bolum02_vektor_geometri.py --json</code></pre>
+      <p>Alıştırma 2.7 için <code>drone_case</code> alanını okuyun. Doğu–kuzey sırasıyla yer hızı (8, 8) m/s, on saniyedeki yer değiştirme (80, 80) m ve hedef (80, 60) m’dir. Hedef hatası (0, 20) m, hedefe uzaklık 20 m olur. Hızın doğu eksenine göre açısı 45°, hedef doğrultusuyla yaptığı açı yaklaşık 8,13°’dir.</p>
+      <p>Alıştırma 2.14 için <code>signal_case</code> alanındaki iki RMS ile eşleştirilmiş örneklerin RMS hatasını karşılaştırın. Alıştırma 2.16 için <code>scaled_sensor_case</code> alanında iki basınç kaydı ve ölçek birlikte kPa’dan Pa’ya dönüştürüldüğünde boyutsuz uzaklığın neden yaklaşık 0,538516 kaldığını açıklayın.</p>
+      <a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#vektor">Aynı hareket örneğini Atölye’de dene</a>
+    </details>
   </div>
 </article><article id="bolum-03" class="chapter">
   <span class="number" aria-hidden="true">03</span>
@@ -224,6 +235,13 @@ python3 lab_deneyleri.py 1 degistir</code></pre>
   }
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum03_matris_donusumleri.py</code></pre></details>
+    <details><summary>LiDAR noktasını haritaya taşı</summary>
+      <p>Öğrenci ZIP’ini açın ve arşivin kök klasöründe aşağıdaki komutu çalıştırın. İndirilebilir JSON, örneğin girdilerini gösterir. Betik bu değerleri kendi içinde tanımlar.</p>
+      <pre><code>python3 -B python/applications/python/bolum03_matris_donusumleri.py --json</code></pre>
+      <p><code>frame_chain_case</code> içinde sensördeki (2, 1) m noktasını izleyin. Gövdedeki konumu (−0,5; 2,2) m, haritadaki konumu yaklaşık (2,466987; 4,655256) m olur. Alıştırma 3.17 için iki ardışık dönüşümle bileşik dönüşümün aynı harita noktasını verdiğini denetleyin. Sensörün ileri yönü (1, 0) ise toplam 120° döner. Bir yönü taşırken öteleme eklemeyin.</p>
+      <p>Atölye’de iki boyutlu lineer dönüşümlerin sırasını karşılaştırabilirsiniz. Kitaptaki LiDAR hesabı ötelemeyi de içerir ve 3 × 3 homojen matrisler kullanır.</p>
+      <a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#donusum">Matris çarpımını Atölye’de adım adım dene</a>
+    </details>
   </div>
 </article><article id="bolum-04" class="chapter">
   <span class="number" aria-hidden="true">04</span>
@@ -411,6 +429,22 @@ python3 lab_deneyleri.py 1 degistir</code></pre>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum07_koordinatlar_determinant.py
 python3 -B python/sarrus_kontrol.py</code></pre></details>
+    <details><summary>Sarrus ve üçgen alanını dene</summary>
+      <p>Öğrenci paketini açıp ana klasöründe <code>python3 -B python/sarrus_kontrol.py</code> komutunu çalıştırın. Alıştırma 4.12’deki ilk matris için iki Sarrus toplamı −8 ve 31, determinant −39 çıkar. Atölye’de aynı örneği seçerek üç satır ve üç sütun boyunca Laplace açılımlarını karşılaştırabilirsiniz.</p>
+      <p>Şekil 4.1’deki üçgenin kenarlarını dosyadaki köşe koordinatlarından hesaplamak için aşağıdaki Python kodunu aynı klasörde çalıştırın. İlk köşeyi diğer ikisinden çıkarmak iki kenarı ortak bir başlangıca taşır.</p>
+      <pre><code>import json
+from pathlib import Path
+
+dosya = Path("veriler/bolum-04.json")
+veri = json.loads(dosya.read_text(encoding="utf-8"))
+a, b, c = veri["ornekler"]["ucgen"]["vertices_m"]
+u = [b[i] - a[i] for i in range(2)]
+v = [c[i] - a[i] for i in range(2)]
+det = u[0] * v[1] - u[1] * v[0]
+print(det, abs(det) / 2)</code></pre>
+      <p>Paralelkenarın yönlü alanı 11 m², üçgenin alanı 5,5 m²’dir. Son iki köşenin sırasını değiştirerek hangi sonucun işaret değiştirdiğini inceleyin.</p>
+      <p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#determinant">Bölüm 4 determinant laboratuvarını aç</a></p>
+    </details>
   </div>
 </article><article id="bolum-05" class="chapter">
   <span class="number" aria-hidden="true">05</span>
@@ -422,6 +456,15 @@ python3 -B python/sarrus_kontrol.py</code></pre></details>
 <li><a href="python/cramer_kontrol.py" download>cramer_kontrol.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-05.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>Malzeme dengesini kitap verileriyle çöz</summary><p>Öğrenci ZIP’ini aç. İçinde <code>veriler</code> klasörü bulunan dizinde Python ve NumPy ile şu kodu çalıştır.</p><pre><code>from pathlib import Path
+import json
+import numpy as np
+
+veri = json.loads(Path(&quot;veriler/bolum-05.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+denge = veri[&quot;ornekler&quot;][&quot;malzeme_dengesi&quot;]
+x = np.linalg.solve(denge[&quot;A_scaled&quot;], denge[&quot;b_scaled&quot;])
+print(&quot;Giriş debileri:&quot;, x)
+print(&quot;Fiziksel dengeler:&quot;, np.asarray(denge[&quot;A_physical&quot;]) @ x)</code></pre><p>Beklenen giriş debileri 20, 50 ve 30 kg/saat, özgün denklemlerdeki toplam ve bileşen debileri ise 100, 53 ve 25 kg/saattir. Alıştırma 5.6 için ikinci fiziksel hedefi 54 kg/saat al. Ölçeklenmiş sağ tarafın ikinci girişini 540 yapıp üç dengeyi yeniden kontrol et.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 5,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -592,6 +635,7 @@ python3 -B python/sarrus_kontrol.py</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum04_lineer_sistemler.py
 python3 -B python/cramer_kontrol.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#gauss">Bölüm 5 laboratuvarını Atölye’de aç</a></p>
 </article></section>
 <section id="kisim-2"><h2>Yapı, Uzay ve Koordinatlar</h2><article id="bolum-06" class="chapter">
   <span class="number" aria-hidden="true">06</span>
@@ -603,6 +647,20 @@ python3 -B python/cramer_kontrol.py</code></pre></details>
 <li><a href="python/applications/python/bolum07_koordinatlar_determinant.py" download>bolum07_koordinatlar_determinant.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-06.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>İki plaka ölçümünün üyeliğini karşılaştır</summary>
+      <p>Öğrenci ZIP’ini açın. Aşağıdaki Python kodunu arşivin kökünde çalıştırın. Dört bileşen sırasıyla birinci noktanın yatay ve düşey, ardından ikinci noktanın yatay ve düşey yer değiştirmeleridir. Birim metredir.</p>
+      <pre><code>import json
+from pathlib import Path
+from python.applications.python.bolum05_vektor_uzaylari import span_membership
+
+with Path(&quot;veriler/bolum-06.json&quot;).open(encoding=&quot;utf-8&quot;) as f:
+    plate = json.load(f)[&quot;ornekler&quot;][&quot;rijit_plaka&quot;]
+B = plate[&quot;basis_columns&quot;]
+for key in (&quot;observed_displacement_m&quot;, &quot;deformation_candidate_m&quot;):
+    d = plate[key]
+    result = span_membership(B, d)
+    print(key, d[2] - d[0], result.in_span, result.coordinates)</code></pre>
+      <p>Rijit hareket modelinde iki yatay ölçüm eşittir. İlk kaydın farkı 0 m’dir ve katsayıları (0,01; 0,03; 0,01) bulunur. İkinci kaydın yatay ölçümleri 0,02 m ayrılır. Bu kayıt üç hareket modunun birleşimiyle üretilemediği için koordinat alanı boştur.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 6,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -680,6 +738,7 @@ python3 -B python/cramer_kontrol.py</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum05_vektor_uzaylari.py
 python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#baz">Bölüm 6 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-07" class="chapter">
   <span class="number" aria-hidden="true">07</span>
   <div>
@@ -689,6 +748,25 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum06_temel_alt_uzaylar.py" download>bolum06_temel_alt_uzaylar.py</a></li><li><a href="python/applications/python/bolum05_vektor_uzaylari.py" download>bolum05_vektor_uzaylari.py (yardımcı modül)</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-07.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>İki hedefi çıktı yasasıyla sınayın</summary>
+      <p>Öğrenci ZIP’ini açın ve örneği arşivin kökünden çalıştırın. İlk iki ölçüm sabitken üçüncü ölçümü 5’ten 5,2’ye çıkarmanın sonucu ne olur? Hesabı çalıştırmadan önce üçüncü satırın ilk iki satırla ilişkisini yazın.</p>
+      <pre><code>import json
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;python/applications/python&quot;)
+from bolum06_temel_alt_uzaylar import linear_system_geometry
+
+data = json.loads(Path(&quot;veriler/bolum-07.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+case = data[&quot;ornekler&quot;][&quot;eyleyici_sensor&quot;]
+A = np.array(case[&quot;matrix&quot;])
+for key in (&quot;reachable_target&quot;, &quot;inconsistent_target&quot;):
+    b = case[key]
+    result = linear_system_geometry(A, b)
+    print(key, result.reachable, round(result.left_null_certificate_inf, 4))
+commands = case[&quot;same_output_commands&quot;]
+print(A @ commands[&quot;first&quot;], A @ commands[&quot;second&quot;])</code></pre>
+      <p>Birinci hedefte −2 − 3 + 5 = 0, ikinci hedefte −2 − 3 + 5,2 = 0,2 bulunur. İkinci hedef bu modelle üretilemez. Son satırda iki farklı komutun da (2, 3, 5) çıktısını verdiğini görün. Komut farkı sıfır uzayındadır.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 7,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -757,6 +835,7 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum06_temel_alt_uzaylar.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#altuzay">Bölüm 7 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-08" class="chapter">
   <span class="number" aria-hidden="true">08</span>
   <div>
@@ -766,6 +845,25 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum08_ortogonallik_qr.py" download>bolum08_ortogonallik_qr.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-08.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>Ölçümün ne kadarı sensör düzleminde?</summary>
+      <p>Öğrenci ZIP’inin kökünde çalıştırın. Önce iki sensör yönüne de dik bir artık kalması için hangi iki iç çarpımın sıfır olması gerektiğini yazın.</p>
+      <pre><code>import json
+from pathlib import Path
+import sys
+import numpy as np
+sys.path.insert(0, &quot;python/applications/python&quot;)
+import bolum08_ortogonallik_qr as qr
+
+data = json.loads(Path(&quot;veriler/bolum-08.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+case = data[&quot;ornekler&quot;][&quot;ivme_izdusumu&quot;]
+A = np.array(case[&quot;direction_matrix_dimensionless&quot;])
+y = np.array(case[&quot;acceleration_m_per_s2&quot;])
+f = qr.numpy_householder_qr(A)
+d = qr.orthogonal_projection(f.q, y)
+print(9 * d.projection, 9 * d.residual)
+print(np.allclose(d.projection + d.residual, y))
+print(np.allclose(A.T @ d.residual, 0))</code></pre>
+      <p>Dokuzla çarpılmış izdüşüm (13, 2, −5), artık (−4, 16, −4) olur. Toplamı dokuza böldüğünüzde özgün ölçümü elde edersiniz. Son komut artığın iki sensör yönüne de dikliğini sınar.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 8,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -796,6 +894,7 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum08_ortogonallik_qr.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#ortogonal">Bölüm 8 laboratuvarını Atölye’de aç</a></p>
 </article></section>
 <section id="kisim-3"><h2>Yaklaştırma, Ayrıştırma ve Güvenilir Hesaplama</h2><article id="bolum-09" class="chapter">
   <span class="number" aria-hidden="true">09</span>
@@ -807,6 +906,27 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-09.json" download>Örnek girdileri indir (JSON)</a></li>
 <li><a href="veriler/bolum-09-yuk-hucresi.csv" download>Yük hücresi verisini indir (CSV)</a></li></ul></div>
     </div>
+    <details><summary>İzdüşümden kalibrasyon katsayılarına</summary>
+      <p>Öğrenci paketinin kökünde çalıştırın. Aynı üç sayının hem izdüşüm koordinatları hem de kalibrasyon katsayıları olup olamayacağını R matrisini düşünerek tahmin edin.</p><pre><code>from pathlib import Path
+import json
+import sys
+sys.path.insert(0, &quot;python/applications/python&quot;)
+import bolum09_en_kucuk_kareler as ls
+
+data = json.loads(Path(&quot;veriler/bolum-09.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+case = data[&quot;ornekler&quot;][&quot;yuk_hucresi&quot;]
+A = ls.scaled_calibration_design(case[&quot;force_newton&quot;], case[&quot;temperature_change_kelvin&quot;])
+y = case[&quot;response_millivolt&quot;]
+fit = ls.qr_least_squares(A, y)
+c = fit.q.T @ y
+print(&quot;İzdüşüm koordinatları (mV)&quot;, c)
+print(&quot;Ölçekli katsayılar (mV)&quot;, fit.solution)
+print(&quot;İlk uyum ve artık (mV)&quot;, fit.q[0] @ c, fit.residual[0])
+beta = ls.scaled_to_physical_coefficients(fit.solution)
+test = case[&quot;check&quot;]
+yeni = beta[0] + beta[1]*test[&quot;force_newton&quot;] + beta[2]*test[&quot;temperature_change_kelvin&quot;]
+print(&quot;Kontrol noktasında ölçüm - tahmin (mV)&quot;, test[&quot;observed_response_millivolt&quot;] - yeni)</code></pre>
+      <p>Ölçekli katsayılar sırasıyla 0,20; 1,00 ve 0,05 mV olur. İlk satırda 0,16 mV ölçülür, uyum 0,15 mV ve artık +0,01 mV’tur. Uydurmada kullanılmayan 625 N ve 2 K noktasında 2,72 mV tahmin edilir. 2,73 mV ölçümle fark +0,01 mV’tur.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 9,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -918,15 +1038,41 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum09_en_kucuk_kareler.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#kalibrasyon">Bölüm 9 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-10" class="chapter">
   <span class="number" aria-hidden="true">10</span>
   <div>
     <h3><a href="#bolum-10" aria-label="Bölüm 10 · Sayısal Doğruluk ve Koşulluluk">Sayısal Doğruluk ve Koşulluluk</a></h3>
     <p>Robot yörüngesi ve optik ters problemde ölçek ile koşulluluk.</p>
+    <p>Robot yörüngesinin milisaniye ölçeğindeki matrisinde 2-normuna göre koşul sayısı, 90 basamaklı hesapta yaklaşık 3,20 × 10<sup>16</sup> bulunur. Kitaptaki 3,95 × 10<sup>16</sup>, aynı matris için çift duyarlıkta elde edilen bir kestirimdir. Bu kadar kötü koşullu bir matriste en küçük tekil değerdeki yuvarlama, hesaplanan koşul sayısını gözle görülür ölçüde değiştirebilir.</p>
     <div class="downloads">
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum10_sayisal_dogruluk.py" download>bolum10_sayisal_dogruluk.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-10.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>İleri hata ve geri hata hangi sisteme göre ölçülür?</summary>
+      <p>Öğrenci ZIP’inin kökünde çalıştırın. Aynı absorbans değişimini iki optik düzene uygulayın ve önce hangi düzende derişimlerin daha fazla değişmesini beklediğinizi yazın.</p><pre><code>import json
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;python/applications/python&quot;)
+from bolum10_sayisal_dogruluk import solve_with_diagnostics
+
+data = json.loads(Path(&quot;veriler/bolum-10.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+optics = data[&quot;ornekler&quot;][&quot;optik_ters_problem&quot;]
+for case in optics.values():
+    if not isinstance(case, dict) or &quot;sensitivity_matrix&quot; not in case:
+        continue
+    A = np.array(case[&quot;sensitivity_matrix&quot;])
+    x = np.array(case[&quot;true_concentration_millimole_per_litre&quot;])
+    db = np.array(case[&quot;absorbance_perturbation&quot;])
+    b = A @ x
+    fit = solve_with_diagnostics(A, b + db, reference_solution_values=x)
+    r_ref = A @ (x - fit.solution)
+    eta_b = np.linalg.norm(r_ref) / np.linalg.norm(b)
+    print(&quot;İleri hata, özgün sisteme göre üst sınır:&quot;, fit.relative_forward_error,
+          fit.condition_number * eta_b)
+    print(&quot;Ölçülen sisteme göre ortak geri hata:&quot;, fit.normwise_backward_error)</code></pre>
+      <p>Yakın paralel imzalarda göreli ileri hata yaklaşık 3,12, özgün denklemin koşul sayılı üst sınırı yaklaşık 3,28 olur. Ölçülen denklemin geri hatası yuvarlama düzeyinde kalabilir. Bu iki sonuç farklı sağ taraflara göre hesaplanır.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 10,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -996,6 +1142,7 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum10_sayisal_dogruluk.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#dogruluk">Bölüm 10 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-11" class="chapter">
   <span class="number" aria-hidden="true">11</span>
   <div>
@@ -1005,6 +1152,27 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum11_simetri_enerji.py" download>bolum11_simetri_enerji.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-11.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>Sağ duvardaki yay uzuyor mu, kısalıyor mu?</summary>
+      <p>Öğrenci ZIP’inin kökünde bu örneği çalıştırın. Önce 3. düğümün hareketini çizerek sağdaki yayın boy değişimini tahmin edin. Sonra dört yayın enerjilerini ve denge artığını hesaplayın.</p><pre><code>import json
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;python/applications/python&quot;)
+from bolum11_simetri_enerji import cholesky_solve_with_diagnostics
+
+data = json.loads(Path(&quot;veriler/bolum-11.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+case = data[&quot;ornekler&quot;][&quot;mesnetli_yay&quot;]
+B = np.array(case[&quot;incidence&quot;])
+k = np.array(case[&quot;spring_constants&quot;])
+f = np.array(case[&quot;applied_force&quot;])
+K = B.T @ np.diag(k) @ B
+u = cholesky_solve_with_diagnostics(K, f)[&quot;solution&quot;]
+e = B @ u
+length = np.array([u[0], u[1]-u[0], u[2]-u[1], -u[2]])
+print(&quot;Boy değişimleri (mm):&quot;, 1000*length)
+print(&quot;Enerji (J):&quot;, 0.5*np.dot(k, length**2))
+print(&quot;Denge artığı (N):&quot;, np.linalg.norm(f - B.T @ (k*e)))</code></pre>
+      <p>Dördüncü düğüm koordinatı yoktur. Sağ duvar sabittir. Üçüncü düğüm 44 mm sağa hareket edince son yay 44 mm kısalır. Dört yayın toplam enerjisi 3,82 J olur.</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 11,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -1059,6 +1227,7 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum11_simetri_enerji.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#enerji">Bölüm 11 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-12" class="chapter">
   <span class="number" aria-hidden="true">12</span>
   <div>
@@ -1068,6 +1237,27 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
       <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum12_ozdeger_modlar.py" download>bolum12_ozdeger_modlar.py</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-12.json" download>Örnek girdileri indir (JSON)</a></li></ul></div>
     </div>
+    <details><summary>Özdeğerden bir çevrimin süresine</summary>
+      <p>Öğrenci paketini açıp aşağıdaki örneği <code>veriler/</code> ile <code>python/</code> klasörlerinin bulunduğu dizinde çalıştırın. Rijitlik girdisi bu JSON dosyasında N/m, Atölye giriş kutularında MN/m cinsindendir.</p>
+      <pre><code>from pathlib import Path
+import json
+import sys
+
+sys.path.insert(0, &quot;python/applications/python&quot;)
+from bolum12_ozdeger_modlar import assemble_shear_building, generalized_symmetric_eigh
+
+data = json.loads(Path(&quot;veriler/bolum-12.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+model = data[&quot;ornekler&quot;][&quot;uc_platform&quot;]
+M, K = assemble_shear_building(model[&quot;masses_kg&quot;], model[&quot;story_stiffnesses_n_per_m&quot;])
+analysis = generalized_symmetric_eigh(K, M)
+freq = analysis[&quot;frequency_classification&quot;]
+print(&quot;Mod   λ (s⁻²)    ω (rad/s)    f (Hz)    T (s)&quot;)
+for i, lam in enumerate(analysis[&quot;eigenvalues_s_minus_2&quot;]):
+    omega = freq[&quot;angular_frequencies_rad_per_s&quot;][i]
+    hz = freq[&quot;frequencies_hz&quot;][i]
+    if freq[&quot;classifications&quot;][i] == &quot;positive&quot;:
+        print(f&quot;{i+1}   {lam:.5f}    {omega:.5f}    {hz:.5f}    {1/hz:.5f}&quot;)</code></pre>
+      <p>İlk modda 1043,77011 s⁻² özdeğerinin karekökü 32,30743 rad/s verir. Bir tam tur 2π radyan olduğundan saniyede 5,14189 çevrim, çevrim başına yaklaşık 0,19448 s bulunur. Sabit kütlede bütün rijitlikleri dörtle çarparsanız periyot nasıl değişir?</p></details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 12,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -1097,16 +1287,22 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum12_ozdeger_modlar.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#titresim">Bölüm 12 laboratuvarını Atölye’de aç</a></p>
 </article><article id="bolum-13" class="chapter">
   <span class="number" aria-hidden="true">13</span>
   <div>
     <h3><a href="#bolum-13" aria-label="Bölüm 13 · Tekil Değer Ayrıştırması, Düşük Rank ve Veri Yapısı">Tekil Değer Ayrıştırması, Düşük Rank ve Veri Yapısı</a></h3>
     <p>Köprü sensörleri ve sentetik termal görüntüde düşük rank yaklaşımı.</p>
     <div class="downloads">
-      <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum13_svd_dusuk_rank.py" download>bolum13_svd_dusuk_rank.py</a></li></ul></div>
+      <div><h4>Python dosyaları</h4><ul><li><a href="python/applications/python/bolum13_svd_dusuk_rank.py" download>bolum13_svd_dusuk_rank.py</a></li><li><a href="ornekler/bolum13_rank_secimi.py" download>Rank ve hata karşılaştırması (Python)</a></li></ul></div>
       <div><h4>Örnek veriler</h4><ul><li><a href="veriler/bolum-13.json" download>Örnek girdileri indir (JSON)</a></li>
 <li><a href="veriler/bolum-13-kopru-sensorleri.csv" download>Köprü sensörü verisini indir (CSV)</a></li></ul></div>
     </div>
+    <details><summary>Hata hedefini sağlayan en küçük rank</summary>
+      <p>Termal görüntüde ilk dört bileşen toplam göreli Frobenius hatasını %0,654’e indirir. Aynı rankta bir pikselin hatası 1,726 °C’ye ulaşır. Her pikselde en çok 1 °C hata için beş bileşen gerekir. Beşinci bileşen eklendiğinde en büyük hata 0,051 °C olur.</p>
+      <p>Örnek, her rank için doğrudan ölçülen hatayı tekil değer kuyruğuyla karşılaştırır. Sıcaklıklar kendi ölçeğinde kullanılır. Köprü ölçümlerinde her sensörün ortalaması çıkarılır. ZIP’i açtığınız klasörde çalıştırın.</p>
+      <pre><code>python3 -B ornekler/bolum13_rank_secimi.py</code></pre>
+    </details>
     <details><summary>Örnek verileri görüntüle</summary><pre><code>{
   &quot;kitap_bolumu&quot;: 13,
   &quot;tur&quot;: &quot;Öğretim örneği girdileri&quot;,
@@ -1869,6 +2065,7 @@ python3 -B python/applications/python/bolum07_koordinatlar_determinant.py</code>
 }</code></pre></details>
     <details><summary>Çalıştırma komutları</summary><pre><code>python3 -B python/applications/python/bolum13_svd_dusuk_rank.py</code></pre></details>
   </div>
+<p><a href="https://byuzbasi.github.io/lineer-cebir-atolyesi/#svd">Bölüm 13 laboratuvarını Atölye’de aç</a></p>
 </article></section>
     <aside class="workshop">
       <h2>Lineer Cebir Atölyesi</h2>

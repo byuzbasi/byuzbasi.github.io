@@ -233,31 +233,26 @@ def span_membership(
     )
     augmented = np.column_stack((family, target))
     reduction = rref(augmented, relative_tolerance=relative_tolerance)
-    coefficient_part = reduction.reduced[:, : family.shape[1]]
-    right_part = reduction.reduced[:, family.shape[1]]
-    zero_left_rows = np.all(
-        np.abs(coefficient_part) <= reduction.absolute_tolerance, axis=1
-    )
-    certificate = float(
-        np.max(np.abs(right_part[zero_left_rows]))
-        if np.any(zero_left_rows)
-        else 0.0
-    )
-    if certificate > reduction.absolute_tolerance:
+    target_column = family.shape[1]
+    right_part = reduction.reduced[:, target_column]
+    pivot_columns = tuple(c for c in reduction.pivot_columns if c < target_column)
+    if len(pivot_columns) < min(family.shape):
+        family_reduction = rref(family, relative_tolerance=reduction.relative_tolerance)
+        if family_reduction.pivot_columns != pivot_columns:
+            raise VectorSpaceValidationError(
+                "coefficient pivots differ between the family and the augmented system"
+            )
+    # Read the normalized pivot from its column index, in either input scale.
+    if target_column in reduction.pivot_columns:
         return MembershipResult(
             in_span=False,
             coordinates=None,
             reconstruction_residual_inf=None,
-            inconsistency_certificate_inf=certificate,
+            inconsistency_certificate_inf=1.0,
             relative_tolerance=reduction.relative_tolerance,
             absolute_tolerance=reduction.absolute_tolerance,
         )
 
-    pivot_columns = tuple(
-        column
-        for column in reduction.pivot_columns
-        if column < family.shape[1]
-    )
     coordinates: np.ndarray | None = None
     residual: float | None = None
     if len(pivot_columns) == family.shape[1]:
@@ -269,7 +264,7 @@ def span_membership(
         in_span=True,
         coordinates=coordinates,
         reconstruction_residual_inf=residual,
-        inconsistency_certificate_inf=certificate,
+        inconsistency_certificate_inf=0.0,
         relative_tolerance=reduction.relative_tolerance,
         absolute_tolerance=reduction.absolute_tolerance,
     )

@@ -38,4 +38,13 @@ içlerinden alır. veriler/ altındaki JSON ve CSV dosyaları seçili
 öğretim örneklerinin girdilerini, birimlerini ve kaynaklarını belgeler.
 JSON okuyucuları Unicode kaçışlarını Türkçe karakterlere dönüştürür.
 
+Bölüm 13’te rank ve hata karşılaştırması
+Arşiv kökünde çalıştırın:
+
+    python3 -B ornekler/bolum13_rank_secimi.py
+
+Örnek, termal sıcaklıkları JSON dosyasından ve köprü ölçümlerini CSV
+dosyasından okur. Her k için hataları, ideal saklama sayısını ve seçilen
+hata sınırını sağlayan en küçük k değerini yazdırır.
+
 SHA256SUMS arşivdeki öğrenci dosyalarının özetlerini listeler.
