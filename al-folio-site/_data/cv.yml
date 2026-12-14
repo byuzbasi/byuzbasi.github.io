@@ -1,9 +1,8 @@
 cv:
   name: Bahadır Yüzbaşı
   label: İstatistik ve Ekonometri Profesörü
-  university: İnönü Üniversitesi
-  email: bahadir.yuzbasi@inonu.edu.tr
-  location: Malatya, Türkiye
+  university: Fırat Üniversitesi, Fen Fakültesi, İstatistik Bölümü
+  location: Elazığ, Türkiye
   summary: Yüksek boyutlu, uzamsal ve fonksiyonel veriler için küçültme, ön-test ve penalize kestirim yöntemleri geliştiren İstatistik ve Ekonometri Profesörü.
 
   social_networks:
@@ -16,10 +15,15 @@ cv:
 
   sections:
     Akademik atamalar:
+      - company: Fırat Üniversitesi, Fen Fakültesi, İstatistik Bölümü
+        position: İstatistik ve Ekonometri Profesörü
+        location: Elazığ, Türkiye
+        start_date: '11 Aralık 2026'
       - company: İnönü Üniversitesi, Ekonometri Bölümü
         position: İstatistik Profesörü
         location: Malatya, Türkiye
         start_date: 2023
+        end_date: 2026
         summary: İstatistik, ekonometri ve veri bilimi alanlarında araştırma ve öğretim.
       - company: Simon Fraser University, İstatistik ve Aktüerya Bilimi Bölümü
         position: Misafir Profesör
@@ -104,7 +108,7 @@ cv:
 
     Projeler, burslar ve ödüller:
       - name: Büyük Mekânsal Verilerde Heterojenlik Probleminin Açıklanabilir ve Denetimli Makine Öğrenmesi ile Modellenmesi
-        summary: TÜBİTAK 1001, proje 126K746; yürütücü; destek kararı 7 Ağustos 2026; 36 ay.
+        summary: TÜBİTAK 1001, proje 126K746; Fırat Üniversitesi; yürütücü; destek kararı 7 Ağustos 2026; 36 ay.
         start_date: 2026
       - name: Yapay Zeka Kullanılarak Geliştirilen Türkçe Vergi Uyumu Ölçeğinin Geçerlilik ve Güvenilirlik Analizi
         summary: İnönü Üniversitesi BAP, SBA-2026-4833; araştırmacı; yürüyen proje.

@@ -3,6 +3,7 @@
 # Independent documentation sites are linked only when publicly available.
 # Enable docs.published only after that documentation site is publicly available.
 - id: softridge
+  logo: https://byuzbasi.github.io/softridge/logo.svg
   related_projects: []
   verified_links:
     source_url: '2026-10-25'
@@ -49,6 +50,7 @@
       en: Companion documentation and scaling guide available
 
 - id: emaxProjection
+  logo: https://byuzbasi.github.io/emaxProjection/logo.svg
   related_projects: []
   verified_links:
     source_url: '2026-10-25'
@@ -72,6 +74,7 @@
       en: Documentation, example gallery and reproduction guide available
 
 - id: gwrs
+  logo: https://byuzbasi.github.io/gwrs/gwrs-logo-0-4-0-9020.svg
   related_projects: []
   verified_links:
     source_url: '2026-10-17'
@@ -94,6 +97,7 @@
       en: Documentation and examples available
 
 - id: AdaReFun
+  logo: https://byuzbasi.github.io/AdaReFun/logo.svg
   related_projects: []
   verified_links:
     docs: '2026-10-17'
@@ -116,6 +120,7 @@
       en: Documentation and examples available
 
 - id: sglasso
+  logo: https://byuzbasi.github.io/sglasso/logo.svg
   related_projects: []
   verified_links:
     source_url: '2026-10-07'
@@ -142,6 +147,7 @@
       en: Documentation and examples available
 
 - id: lambertReg
+  logo: https://byuzbasi.github.io/lambertReg/logo.svg
   related_projects: []
   verified_links:
     source_url: '2026-10-07'
@@ -214,6 +220,7 @@
       en: Local documentation is ready; source repository is private
 
 - id: LHWL
+  logo: https://byuzbasi.github.io/LHWL/logo.svg
   related_projects: []
   verified_links:
     docs: '2026-10-17'
@@ -236,6 +243,7 @@
       en: Documentation and examples available
 
 - id: HDMaxShrink
+  logo: https://byuzbasi.github.io/HDMaxShrink/logo.svg
   related_projects: []
   verified_links:
     docs: '2026-10-17'
@@ -258,6 +266,7 @@
       en: Documentation and examples available
 
 - id: BernoulliRuns
+  logo: https://byuzbasi.github.io/BernoulliRuns/logo.svg
   related_projects: []
   verified_links:
     docs: '2026-10-17'
@@ -280,6 +289,7 @@
       en: Documentation and examples available
 
 - id: ShapeAdaptiveEN
+  logo: https://byuzbasi.github.io/shape-adaptive-robust-regression/assets/logo.svg
   ecosystem: python
   related_projects: []
   verified_links:

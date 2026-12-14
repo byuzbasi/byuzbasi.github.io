@@ -3,10 +3,11 @@
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
 email: bahadir.yuzbasi@inonu.edu.tr
 github_username: byuzbasi
+linkedin_username: bahadir-yuzbasi
 orcid_id: 0000-0002-6196-3201
 scholar_userid: XTmhw_cAAAAJ
 research_gate_profile: Bahadir_Yuezbasi
-rss_icon: false
+# No RSS link: there are no blog posts in the feed.
 custom_social:
   logo: /assets/img/web-of-science.svg
   title: Web of Science

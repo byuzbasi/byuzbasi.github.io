@@ -33,8 +33,8 @@
   <nav id="navbar" class="navbar navbar-light portal-navbar-shell {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container portal-navbar">
       <a class="navbar-brand title font-weight-lighter" href="{{ home_url | relative_url }}">
-        <span class="font-weight-bold">{{ locale.brand_bold }}</span>
-        {{ locale.brand_light }}
+        <span class="by-mark" aria-hidden="true">B<i>Y</i></span>
+        <span class="sr-only">{{ locale.brand_bold }} {{ locale.brand_light }}</span>
       </a>
 
       <button
@@ -82,14 +82,14 @@
 
           {% if site.search_enabled %}
             <button id="search-toggle" type="button" title="{{ locale.search_title }}" aria-label="{{ locale.search_label }}">
-              <span class="portal-utility-button"><span class="portal-search-shortcut">⌘ k</span> <i class="fa-solid fa-magnifying-glass"></i></span>
+              <span class="portal-utility-button">{% include signature-icon.liquid name="search" %}</span>
             </button>
           {% endif %}
           {% if site.enable_darkmode %}
             <button id="light-toggle" type="button" title="{{ locale.theme_title }}" aria-label="{{ locale.theme_label }}">
-              <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-              <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-              <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <span id="light-toggle-system">{% include signature-icon.liquid name="moon" %}</span>
+              <span id="light-toggle-dark">{% include signature-icon.liquid name="moon" %}</span>
+              <span id="light-toggle-light">{% include signature-icon.liquid name="sun" %}</span>
             </button>
           {% endif %}
         </div>

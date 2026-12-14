@@ -1,0 +1,16 @@
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<section class="by-news">
+  <h2>{% if en %}Academic news{% else %}Akademik haberler{% endif %}</h2>
+  <a href="{{ root | append: 'cv/' | relative_url }}#{% if en %}academic-appointments{% else %}akademik-atamalar{% endif %}">
+    <time datetime="2026-12-11">{% if en %}11 December 2026{% else %}11 Aralık 2026{% endif %}</time>
+    {% if en %}I joined the Department of Statistics, Faculty of Science, at Fırat University.{% else %}Fırat Üniversitesi Fen Fakültesi İstatistik Bölümünde göreve başladım.{% endif %}
+  </a>
+  <a href="{{ root | append: 'software/' | relative_url }}#rbridge">
+    <time datetime="2026-10-13">{% if en %}13 October 2026{% else %}13 Ekim 2026{% endif %}</time>
+    {% if en %}The rbridge package for restricted bridge regression is available on CRAN.{% else %}Kısıtlı bridge regresyonu için geliştirdiğimiz rbridge paketi CRAN’da yayımlandı.{% endif %}
+  </a>
+  <a href="https://doi.org/10.1080/00031305.2026.2709494">
+    <time datetime="2026-09-17">{% if en %}17 September 2026{% else %}17 Eylül 2026{% endif %}</time>
+    {% if en %}Our article on scaled group lasso appeared in The American Statistician.{% else %}Ölçeklendirilmiş grup lasso makalemiz The American Statistician’da yayımlandı.{% endif %}
+  </a>
+</section>

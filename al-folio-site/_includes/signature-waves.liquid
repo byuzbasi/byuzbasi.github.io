@@ -1,0 +1,25 @@
+<svg viewBox="0 0 940 540" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="wave-ink" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".32" stop-color="currentColor" stop-opacity=".78"/>
+      <stop offset=".65" stop-color="currentColor" stop-opacity=".36"/>
+      <stop offset="1" stop-color="currentColor"/>
+    </linearGradient>
+    <pattern id="by-points" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="currentColor" opacity=".32"/>
+    </pattern>
+  </defs>
+  <path d="M260 150H940V490H260Z" fill="url(#by-points)"/>
+  <g stroke="url(#wave-ink)" stroke-width="1.05">
+    {% for i in (0..32) %}
+      <path d="M0 {{ i | times: 4 | plus: 330 }} C240 {{ i | times: -8 | plus: 572 }} 324 {{ i | times: 12 | plus: 34 }} 534 {{ i | times: 6 | plus: 123 }} S775 {{ i | times: 10 | plus: 356 }} 960 {{ i | times: -8 | plus: 294 }}"/>
+    {% endfor %}
+  </g>
+  <g stroke="#ba9146" stroke-width="1.5">
+    <path class="by-thread" d="M73 443C315 444 309 94 552 125S765 522 961 324"/>
+    <g fill="#d5ac65">
+      <circle cx="307" cy="273" r="4"/><circle cx="864" cy="386" r="5"/>
+    </g>
+  </g>
+</svg>

@@ -4,12 +4,16 @@
 - key: citations
 - key: projects
 - key: activities
+  label:
+    tr: Etkinlikler
+    en: Activities
 - key: software
+- key: books
 - key: teaching
   label:
     tr: Dersler
     en: Teaching
 - key: cv
   label:
-    tr: Akademik Geçmiş
-    en: Academic History
+    tr: Özgeçmiş
+    en: CV

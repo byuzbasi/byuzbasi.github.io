@@ -4,27 +4,33 @@
 {% assign published_books = site.data.research_books | where: 'published', true %}
 <section class="research-library" aria-labelledby="research-library-title">
   <p class="section-eyebrow">{% if library_lang == 'en' %}RESEARCH & LEARNING{% else %}ARAŞTIRMA VE ÖĞRENME{% endif %}</p>
-  <h2 id="research-library-title">{% if library_lang == 'en' %}Methods to use. Ideas to explore.{% else %}Yöntemleri kullanın. Fikirleri keşfedin.{% endif %}</h2>
+  <h2 id="research-library-title">{% if library_lang == 'en' %}Software and course materials{% else %}Yazılım ve ders kaynakları{% endif %}</h2>
   <div class="research-library__grid{% if published_books.size == 0 %} research-library__grid--single{% endif %}">
     <a class="research-library__link" href="{{ library_software.url | relative_url }}">
       <span class="section-eyebrow">R · PYTHON · C++</span>
       <h3>{% if library_lang == 'en' %}Research software{% else %}Araştırma yazılımları{% endif %}</h3>
       <p>{% if library_lang == 'en' %}Packages for regularization, spatial models and statistical computing.{% else %}Düzenlileştirme, uzamsal modeller ve istatistiksel hesaplama için paketler.{% endif %}</p>
-      <span class="research-library__cta">{% if library_lang == 'en' %}Explore packages{% else %}Paketleri incele{% endif %} <span aria-hidden="true">→</span></span>
+      <span class="research-library__cta">{% if library_lang == 'en' %}Explore packages{% else %}Paketleri incele{% endif %}</span>
+    </a>
+    <a class="research-library__link" href="{{ root | append: 'teaching/' | relative_url }}">
+      <span class="section-eyebrow">{% if library_lang == 'en' %}TEACHING{% else %}EĞİTİM{% endif %}</span>
+      <h3>{% if library_lang == 'en' %}Courses{% else %}Dersler{% endif %}</h3>
+      <p>{% if library_lang == 'en' %}Lecture notes, examples and SPSS course materials.{% else %}Ders notları, örnek uygulamalar ve SPSS kurs materyalleri.{% endif %}</p>
+      <span class="research-library__cta">{% if library_lang == 'en' %}Browse courses{% else %}Dersleri incele{% endif %}</span>
     </a>
     {% if published_books.size > 0 %}
       <a class="research-library__link" href="{{ library_books.url | relative_url }}">
         <span class="section-eyebrow">{% if library_lang == 'en' %}BOOK COLLECTION{% else %}KİTAP KOLEKSİYONU{% endif %}</span>
         <h3>{% if library_lang == 'en' %}Books & learning resources{% else %}Kitaplar ve öğrenme kaynakları{% endif %}</h3>
         <p>{% if library_lang == 'en' %}Statistics, econometrics and linear algebra, from foundations to applications.{% else %}Temellerden uygulamalara istatistik, ekonometri ve lineer cebir.{% endif %}</p>
-        <span class="research-library__cta">{% if library_lang == 'en' %}Explore books{% else %}Kitapları incele{% endif %} <span aria-hidden="true">→</span></span>
+        <span class="research-library__cta">{% if library_lang == 'en' %}Explore books{% else %}Kitapları incele{% endif %}</span>
       </a>
     {% endif %}
   </div>
   {% capture package_shortcuts %}
     {% for package in site.data.research_packages %}
       {% if package.docs.published and package.verified_links.docs %}
-        <a class="package-card__link" href="{{ package.docs.path | absolute_url }}">{{ package.name | escape }} <span aria-hidden="true">↗</span></a>
+        <a class="package-card__link" href="{{ package.docs.path | absolute_url }}">{% include package-symbol.liquid %}{{ package.name | escape }}</a>
       {% endif %}
     {% endfor %}
   {% endcapture %}

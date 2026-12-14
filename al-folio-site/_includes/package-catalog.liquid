@@ -13,7 +13,7 @@
     <article id="{{ package.id | escape }}" class="package-card" aria-labelledby="package-{{ package.id | escape }}">
       <h3 id="package-{{ package.id | escape }}">
         {% if package.docs.published and package.verified_links.docs %}
-          <a href="{{ package.docs.path | absolute_url }}">{{ package.name | escape }} <span aria-hidden="true">↗</span></a>
+          <a href="{{ package.docs.path | absolute_url }}">{% include package-symbol.liquid %}{{ package.name | escape }}</a>
         {% elsif package.source_url and package.verified_links.source_url %}
           <a href="{{ package.source_url | escape }}">{{ package.name | escape }} <span aria-hidden="true">↗</span></a>
         {% else %}

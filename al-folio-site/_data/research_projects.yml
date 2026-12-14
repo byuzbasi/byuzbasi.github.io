@@ -9,8 +9,8 @@
   period_en: 36 months
   role: Yürütücü
   role_en: Principal investigator
-  institution: İnönü Üniversitesi
-  institution_en: İnönü University
+  institution: Fırat Üniversitesi
+  institution_en: Fırat University
   budget: 2.979.000 TL · PTİ ve kurum hissesi hariç
   budget_en: TRY 2,979,000 · excluding project incentive payments and institutional share
   budget_label: Başvuruda talep edilen bütçe
@@ -24,8 +24,8 @@
       name_en: Professor Bahadır Yüzbaşı
       role: Proje yürütücüsü
       role_en: Principal investigator
-      institution: İnönü Üniversitesi
-      institution_en: İnönü University
+      institution: Fırat Üniversitesi
+      institution_en: Fırat University
     - name: Prof. Dr. Ayşe Metin Karakaş
       name_en: Professor Ayşe Metin Karakaş
       role: Araştırmacı
@@ -92,7 +92,6 @@
     - TÜBİTAK rules on holding scholarships in more than one project apply.
     - Students receiving a partial BİDEB scholarship cannot receive an additional scholarship from this project.
     - Actual payments depend on employment status, the final project agreement and the TÜBİTAK rules in force.
-  contact_email: bahadir.yuzbasi@inonu.edu.tr
   outputs_note: Proje yeni kabul edildi. Makale, sunum, yazılım ve diğer araştırma çıktıları üretildikçe burada proje ile ilişkilendirilecektir.
   outputs_note_en: The project has recently been accepted. Articles, presentations, software and other research outputs will be linked here as they become available.
 

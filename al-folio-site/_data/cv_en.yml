@@ -1,9 +1,8 @@
 cv:
   name: Bahadır Yüzbaşı, PhD
   label: Professor of Statistics and Econometrics
-  university: İnönü University
-  email: bahadir.yuzbasi@inonu.edu.tr
-  location: Malatya, Türkiye
+  university: Fırat University, Department of Statistics, Faculty of Science
+  location: Elazığ, Türkiye
   summary: Professor of Statistics and Econometrics developing shrinkage, pretest and penalized estimation methods for high-dimensional, spatial and functional data.
 
   social_networks:
@@ -16,10 +15,15 @@ cv:
 
   sections:
     Academic appointments:
+      - company: Fırat University, Department of Statistics, Faculty of Science
+        position: Professor of Statistics and Econometrics
+        location: Elazığ, Türkiye
+        start_date: '11 December 2026'
       - company: İnönü University, Department of Econometrics
         position: Professor of Statistics
         location: Malatya, Türkiye
         start_date: 2023
+        end_date: 2026
         summary: Research and teaching in statistics, econometrics and data science.
       - company: Simon Fraser University, Department of Statistics and Actuarial Science
         position: Visiting Professor
@@ -104,7 +108,7 @@ cv:
 
     Projects, fellowships and awards:
       - name: Modeling Heterogeneity in Big Spatial Data with Explainable and Supervised Machine Learning
-        summary: TÜBİTAK 1001, project 126K746; principal investigator; funding approved 7 August 2026; 36 months.
+        summary: TÜBİTAK 1001, project 126K746; Fırat University; principal investigator; funding approved 7 August 2026; 36 months.
         start_date: 2026
       - name: Validity and Reliability Analysis of an AI-Developed Turkish Tax Compliance Scale
         summary: İnönü University BAP, SBA-2026-4833; researcher; ongoing.

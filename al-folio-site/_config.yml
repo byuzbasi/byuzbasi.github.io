@@ -7,11 +7,11 @@ first_name: Bahadır
 middle_name:
 last_name: Yüzbaşı
 contact_note: >
-  İnönü Üniversitesi, Ekonometri Bölümü · Malatya, Türkiye
+  Fırat Üniversitesi, Fen Fakültesi, İstatistik Bölümü · Elazığ, Türkiye
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Prof. Dr. Bahadır Yüzbaşı'nın istatistik, ekonometri ve veri bilimi alanındaki akademik sayfası.
+  Prof. Dr. Bahadır Yüzbaşı, Fırat Üniversitesi Fen Fakültesi İstatistik Bölümü. İstatistik ve ekonometri alanında yayınlar, projeler, yazılımlar ve dersler.
 description_en: >
-  Academic website of Bahadır Yüzbaşı, Professor of Statistics and Econometrics, featuring research, publications, projects, software and teaching.
+  Academic website of Bahadır Yüzbaşı, Professor of Statistics and Econometrics at Fırat University, featuring research, publications, projects, software and teaching.
 footer_text: >
   Powered by <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a>.
   <script data-goatcounter="https://bahadiryuzbasi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -93,7 +93,7 @@ posts_in_search: true
 bib_search: true
 
 # Dimensions
-max_width: 1040px
+max_width: 1200px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -102,7 +102,7 @@ max_width: 1040px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: /assets/img/og/bahadir-yuzbasi-academic-profile.png
+og_image: /assets/img/og/bahadir-yuzbasi-firat.png
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -466,7 +466,7 @@ enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
 enable_medium_zoom: true # enables image zoom feature (as on medium.com)
-enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
+enable_progressbar: false # enables a horizontal progress bar linked to the vertical scroll position
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 
 # -----------------------------------------------------------------------------

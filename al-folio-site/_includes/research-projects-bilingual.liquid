@@ -96,7 +96,7 @@
         </section>
       {% endif %}
       {% if project.graduate_positions %}
-        <section class="research-project__opportunities" aria-labelledby="graduate-opportunities-{{ project_index }}">
+        <section id="opportunities-{{ project.id }}" class="research-project__opportunities" aria-labelledby="graduate-opportunities-{{ project_index }}">
           <div class="research-project__opportunities-header">
             <div>
               <p class="section-eyebrow">{% if current_lang == 'en' %}GRADUATE OPPORTUNITIES{% else %}LİSANSÜSTÜ FIRSATLARI{% endif %}</p>
@@ -148,10 +148,10 @@
           <p class="research-project__application-note">
             {% if current_lang == 'en' %}
               The planned positions and durations remain subject to the final project agreement and current TÜBİTAK rules.
-              Interested candidates may contact <a href="mailto:{{ project.contact_email }}">{{ project.contact_email }}</a>.
+              Interested candidates may contact <a href="mailto:{{ project.contact_email | default: site.data.socials.email }}">{{ project.contact_email | default: site.data.socials.email }}</a>.
             {% else %}
               Yukarıdaki kadro ve süreler başvuru planlamasını gösterir; nihai proje sözleşmesine ve yürürlükteki TÜBİTAK kurallarına tabidir.
-              İlgilenen adaylar <a href="mailto:{{ project.contact_email }}">{{ project.contact_email }}</a> adresinden iletişime geçebilir.
+              İlgilenen adaylar <a href="mailto:{{ project.contact_email | default: site.data.socials.email }}">{{ project.contact_email | default: site.data.socials.email }}</a> adresinden iletişime geçebilir.
             {% endif %}
           </p>
         </section>

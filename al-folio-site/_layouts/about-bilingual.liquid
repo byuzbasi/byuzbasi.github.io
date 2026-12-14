@@ -3,30 +3,32 @@ layout: default
 ---
 {% assign current_lang = page.lang | default: site.lang %}
 {% assign locale = site.data.i18n[current_lang] %}
-<div class="post">
-  <header class="post-header academic-profile-header">
-    <div class="academic-profile-header__identity">
-      <p class="academic-profile-header__eyebrow">
-        {% if current_lang == 'en' %}ACADEMIC PROFILE{% else %}AKADEMİK PROFİL{% endif %}
-      </p>
-      <h1 class="post-title">{{ page.display_name }}</h1>
-      <p class="desc">{{ page.subtitle }}</p>
-    </div>
-    {% if page.profile and page.profile.image %}
-      {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-      <div class="academic-profile-header__portrait">
-        {%
-          include figure.liquid
-          loading="eager"
-          path=profile_image_path
-          class="academic-profile-header__image"
-          sizes="(min-width: 720px) 160px, 112px"
-          alt=page.profile.image_alt
-          cache_bust=true
-        %}
+{% assign root = '/' %}
+{% if current_lang == 'en' %}{% assign root = '/en/' %}{% endif %}
+<div class="post by-home">
+  <header class="by-hero">
+    <div class="by-sky" aria-hidden="true">{% include signature-waves.liquid %}</div>
+    <div class="by-identity">
+      <h1>
+        <span class="by-rank"{% if current_lang == 'en' %} aria-hidden="true"{% endif %}>{% if current_lang == 'en' %}Academic profile{% else %}Prof. Dr.{% endif %}</span>
+        <span>Bahadır Yüzbaşı</span>{% if current_lang == 'en' %}<small>, PhD</small>{% endif %}
+      </h1>
+      <p class="by-title">{{ page.subtitle }}</p>
+      <a class="by-institution" href="https://istatistik.firat.edu.tr/{{ current_lang }}">
+        {% include signature-icon.liquid name="school" %}
+        <span><strong>{{ page.university }}</strong> <span class="by-divide">·</span> {{ page.department }}</span>
+      </a>
+      <p class="by-member">{% include signature-icon.liquid name="award" %}<span>{{ page.membership }}</span></p>
+      <div class="by-actions">
+        <a href="#selected-publications">{% include signature-icon.liquid name="book" %}{{ locale.selected_publications }}</a>
+        <a href="{{ '/assets/files/' | append: page.cv_file | relative_url }}" download>{% include signature-icon.liquid name="download" %}{% if current_lang == 'en' %}Download CV{% else %}CV’yi indir{% endif %}</a>
       </div>
-    {% endif %}
+    </div>
+    <div class="by-portrait">
+      <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" width="600" height="600" alt="{{ page.profile.image_alt }}" fetchpriority="high">
+    </div>
   </header>
+  {% include academic-impact.liquid %}
 
   <article>
     <div class="clearfix">{{ content }}</div>
@@ -49,7 +51,7 @@ layout: default
     {% endif %}
 
     {% if page.social %}
-      <div class="social">
+      <div class="social by-contact" id="contact">
         <div class="contact-icons">{% social_links %}</div>
         <div class="contact-note">{{ page.contact_note | default: locale.contact_note }}</div>
       </div>

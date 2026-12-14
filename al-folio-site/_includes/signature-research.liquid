@@ -1,0 +1,27 @@
+{% assign en = false %}
+{% assign projects = '/research-projects/' %}
+{% if page.lang == 'en' %}{% assign en = true %}{% assign projects = '/en/projects/' %}{% endif %}
+{% assign project = site.data.research_projects | where: 'number', '126K746' | first %}
+<section class="by-focus" aria-labelledby="by-focus-heading">
+  <div class="by-intro">
+    <p class="by-kicker">{% if en %}Research{% else %}Araştırma{% endif %}</p>
+    <h2 id="by-focus-heading">{% if en %}What changes from place to place?{% else %}Bir yerden diğerine ne değişir?{% endif %}</h2>
+    {% if en %}
+    <p>A price model that works in one city may miss what matters in another. I study how to identify the variables that carry information when observations are scarce, predictors are correlated or relationships vary across space.</p>
+    <p>My work combines shrinkage, pretesting and penalized regression with functional data analysis and statistical learning. I test these methods on problems ranging from digital platform pricing to migration in Van, and share implementations in R, Python and C++.</p>
+    {% else %}
+    <p>Bir şehirde fiyatları iyi açıklayan bir model, başka bir şehirde neden yetersiz kalır? Gözlem sayısı az, değişkenler birbiriyle ilişkili ya da etkileri bölgeden bölgeye farklı olduğunda hangi değişkenlere güvenebileceğimizi araştırıyorum.</p>
+    <p>Küçültme, ön test ve cezalı regresyon yöntemlerini fonksiyonel veri analizi ve istatistiksel öğrenmeyle birleştiriyorum. Bu yöntemleri dijital platformlarda fiyatlandırmadan Van’daki göç hareketlerine uzanan sorular üzerinde sınayıp R, Python ve C++ ile paylaşıyorum.</p>
+    {% endif %}
+    <a href="{{ root | append: 'cv/' | relative_url }}">{% if en %}Academic background{% else %}Akademik geçmiş{% endif %}</a>
+  </div>
+  {% if project %}
+  <aside class="by-project">
+    <p class="by-kicker">TÜBİTAK 1001 <span>· {{ project.number }}</span></p>
+    <h3>{% if en %}Spatial heterogeneity and explainable machine learning{% else %}Mekânsal heterojenlik ve açıklanabilir makine öğrenmesi{% endif %}</h3>
+    <p>{% if en %}At {{ project.institution_en }}, I lead a team studying how energy intensity, air pollution and socioeconomic conditions vary across regions.{% else %}{{ project.institution }}nde yürüttüğüm projede enerji yoğunluğu, hava kirliliği ve sosyoekonomik göstergelerin bölgesel farklılıklarını inceliyoruz.{% endif %}</p>
+    <div><a href="{{ projects | relative_url }}#{{ project.id }}">{% if en %}Project & team{% else %}Proje ve ekip{% endif %}</a>
+    {% if project.graduate_positions %}<a href="{{ projects | relative_url }}#opportunities-{{ project.id }}">{% if en %}Graduate opportunities{% else %}Bursiyer koşulları{% endif %}</a>{% endif %}</div>
+  </aside>
+  {% endif %}
+</section>

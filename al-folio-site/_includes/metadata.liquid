@@ -104,7 +104,12 @@
           "worksFor": {
             "@type": "CollegeOrUniversity",
             "name": {{ person.works_for.name | jsonify }},
-            "url": {{ person.works_for.url | jsonify }}
+            "url": {{ person.works_for.url | jsonify }},
+            "department": {
+              "@type": "Organization",
+              "name": {{ person.works_for.department | jsonify }},
+              "url": {{ person.works_for.department_url | jsonify }}
+            }
           },
           "memberOf": {
             "@type": "Organization",

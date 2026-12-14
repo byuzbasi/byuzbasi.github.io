@@ -2,10 +2,12 @@ name: Bahadır Yüzbaşı
 honorific_prefix: Prof. Dr.
 honorific_suffix: PhD
 job_title: Professor of Statistics and Econometrics
-image: https://byuzbasi.github.io/assets/img/bahadir-yuzbasi.jpg
+image: https://byuzbasi.github.io/assets/img/project-team/tubitak-1001-2026/bahadir-yuzbasi-card-v3.jpg
 works_for:
-  name: İnönü University
-  url: https://www.inonu.edu.tr/
+  name: Fırat University
+  url: https://www.firat.edu.tr/
+  department: Department of Statistics, Faculty of Science
+  department_url: https://istatistik.firat.edu.tr/en
 member_of:
   name: International Statistical Institute
   url: https://isi-web.org/
@@ -13,7 +15,7 @@ same_as:
   - https://orcid.org/0000-0002-6196-3201
   - https://scholar.google.com/citations?user=XTmhw_cAAAAJ
   - https://github.com/byuzbasi
-  - https://avesis.inonu.edu.tr/bahadir.yuzbasi
+  - https://www.linkedin.com/in/bahadir-yuzbasi/
   - https://www.webofscience.com/wos/author/record/288269
   - https://www.scopus.com/authid/detail.uri?authorId=55581057800
   - https://www.researchgate.net/profile/Bahadir_Yuezbasi
