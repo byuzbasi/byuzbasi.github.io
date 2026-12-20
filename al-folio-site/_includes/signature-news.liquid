@@ -1,6 +1,10 @@
 {% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
 <section class="by-news">
   <h2>{% if en %}Academic news{% else %}Akademik haberler{% endif %}</h2>
+  <a href="{{ root | append: 'publications/' | relative_url }}#lhwr">
+    <time datetime="2026-12">{% if en %}December 2026{% else %}Aralık 2026{% endif %}</time>
+    {% if en %}The American Statistician has accepted our paper on Lorentz Hyperbolic Weighted Regression (LHWR).{% else %}Lorentz Hyperbolic Weighted Regression (LHWR) üzerine makalemiz The American Statistician’da yayıma kabul edildi.{% endif %}
+  </a>
   <a href="{{ root | append: 'cv/' | relative_url }}#{% if en %}academic-appointments{% else %}akademik-atamalar{% endif %}">
     <time datetime="2026-12-11">{% if en %}11 December 2026{% else %}11 Aralık 2026{% endif %}</time>
     {% if en %}I joined the Department of Statistics, Faculty of Science, at Fırat University.{% else %}Fırat Üniversitesi Fen Fakültesi İstatistik Bölümünde göreve başladım.{% endif %}

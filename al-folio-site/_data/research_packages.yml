@@ -223,6 +223,7 @@
   logo: https://byuzbasi.github.io/LHWL/logo.svg
   related_projects: []
   verified_links:
+    article_url: '2026-12-15'
     docs: '2026-10-17'
     guide: '2026-10-17'
     source_url: '2026-10-07'
@@ -234,6 +235,9 @@
   technologies: R · C++ · RcppArmadillo
   source_url: https://github.com/byuzbasi/LHWL
   source_version: '0.3.1'
+  article:
+    title: 'Lorentz Hyperbolic Weighted Regression: Theory for Fixed and Estimated Representations'
+    url: https://arxiv.org/abs/2609.22985
   docs:
     path: /LHWL/
     guide_path: /LHWL/articles/lorentz-hgwr-introduction.html

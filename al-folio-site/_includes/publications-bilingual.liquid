@@ -6,6 +6,20 @@
 
 {% include bib_search.liquid %}
 
+{% assign lhwl = site.data.research_packages | where: 'id', 'LHWL' | first %}
+<section id="lhwr" class="mb-5" aria-labelledby="accepted-title">
+  <h2 id="accepted-title">{% if current_lang == 'en' %}Accepted for publication{% else %}Yayıma kabul edilen makaleler{% endif %}</h2>
+  <p>
+    <strong>{{ lhwl.article.title | escape }}</strong><br>
+    Bahadır Yüzbaşı {% if current_lang == 'en' %}and{% else %}ve{% endif %} Zühal Küçükarslan Yüzbaşı<br>
+    <em>The American Statistician</em>
+  </p>
+  <p>
+    <a href="{{ lhwl.article.url | escape }}">{% if current_lang == 'en' %}Preprint{% else %}Ön baskı{% endif %} (arXiv:2609.22985)</a>
+    · <a href="{% if current_lang == 'en' %}/en{% endif %}/software/#LHWL">{% if current_lang == 'en' %}LHWL R package{% else %}LHWL R paketi{% endif %}</a>
+  </p>
+</section>
+
 <section class="mb-5" aria-labelledby="openalex-publications-title">
   <h2 id="openalex-publications-title">{% if current_lang == 'en' %}Recent publications{% else %}Son yayınlar{% endif %}</h2>
   <p id="openalex-publications-status" class="text-muted">
