@@ -106,6 +106,26 @@
             </div>
             <p class="research-project__opportunity-status">{{ project_opportunity_status }}</p>
           </div>
+          {% if project.international_admissions %}
+            {% assign admissions = project.international_admissions %}
+            <div class="research-project__application-note">
+              {% if current_lang == 'en' %}
+                <h4>International graduate applications</h4>
+                <p>Fırat University sets the admission requirements and decides whom to admit. Read the
+                  <a href="{{ admissions.announcement }}">official announcement (PDF)</a> and the
+                  <a href="{{ admissions.guidelines }}">international admissions guidelines (PDF, Article 14 on Turkish proficiency)</a>,
+                  then <a href="{{ admissions.portal }}">apply directly through FINT</a>. You do not need to contact the principal investigator first.</p>
+                <p>University admission, supervisor assignment, project selection and scholarship awards are separate decisions. Courses in English are not guaranteed.</p>
+              {% else %}
+                <h4>Uluslararası adaylar için lisansüstü başvuru</h4>
+                <p>Başvuru koşullarını Fırat Üniversitesi belirler ve kabul kararını üniversite verir.
+                  <a href="{{ admissions.announcement }}">Resmî ilanı (PDF)</a> ve
+                  <a href="{{ admissions.guidelines }}">uluslararası öğrenci kabul yönergesini (PDF, Türkçe yeterliği için Madde 14)</a>
+                  inceleyip <a href="{{ admissions.portal }}">doğrudan FINT üzerinden başvurabilirsiniz</a>. Önceden proje yürütücüsüyle görüşmeniz gerekmez.</p>
+                <p>Üniversiteye kabul, danışman ataması, projeye seçim ve burs tahsisi ayrı süreçlerdir. Derslerin İngilizce verileceği garanti edilmez.</p>
+              {% endif %}
+            </div>
+          {% endif %}
           <div class="research-project__positions-wrap">
             <table class="research-project__positions">
               <caption class="sr-only">
@@ -137,7 +157,7 @@
           </div>
           <div class="research-project__candidate-grid">
             <div>
-              <h4>{% if current_lang == 'en' %}Suggested candidate profile{% else %}Önerilen aday profili{% endif %}</h4>
+              <h4>{% if current_lang == 'en' %}Project selection after enrolment{% else %}Kayıt sonrası projeye katılım{% endif %}</h4>
               <ul>{% for item in project_candidate_profile %}<li>{{ item }}</li>{% endfor %}</ul>
             </div>
             <div>
@@ -148,10 +168,8 @@
           <p class="research-project__application-note">
             {% if current_lang == 'en' %}
               The planned positions and durations remain subject to the final project agreement and current TÜBİTAK rules.
-              Interested candidates may contact <a href="mailto:{{ project.contact_email | default: site.data.socials.email }}">{{ project.contact_email | default: site.data.socials.email }}</a>.
             {% else %}
               Yukarıdaki kadro ve süreler başvuru planlamasını gösterir; nihai proje sözleşmesine ve yürürlükteki TÜBİTAK kurallarına tabidir.
-              İlgilenen adaylar <a href="mailto:{{ project.contact_email | default: site.data.socials.email }}">{{ project.contact_email | default: site.data.socials.email }}</a> adresinden iletişime geçebilir.
             {% endif %}
           </p>
         </section>

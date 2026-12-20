@@ -72,18 +72,18 @@
       count: 2
       duration: 18 ay
       duration_en: 18 months
-  opportunity_status: Planlanan bursiyer kadroları · İlgilenen adaylar iletişime geçebilir.
-  opportunity_status_en: Planned graduate scholarship positions · Interested candidates are welcome to get in touch.
+  opportunity_status: Tablodaki sayılar ve süreler planlama amaçlıdır. Projede yer veya burs garantisi vermez.
+  opportunity_status_en: The numbers and durations below are provisional. Neither a project position nor a scholarship is guaranteed.
+  international_admissions:
+    announcement: "https://www.firat.edu.tr/documents/6b2295ffd86d017974287353.pdf"
+    guidelines: "https://fbe.firat.edu.tr/documentFiles/179136087028.Uluslararas%C4%B1%20o%CC%88G%CC%86RENCI%CC%87%20KABUL%20YO%CC%88NERGESI%CC%87.pdf#page=5"
+    portal: "https://fint.firat.edu.tr/"
   candidate_profile:
-    - İstatistik, ekonometri, matematik, veri bilimi, bilgisayar bilimleri veya ilgili bir alanda yüksek lisans ya da doktora öğrencisi olmak.
-    - Eğitim alanı veya tez konusu itibarıyla proje konusuyla ilişkili olmak.
-    - R veya Python ile programlama; makine öğrenmesi, mekânsal veri analizi ya da yeniden üretilebilir araştırmaya ilgi duymak.
-    - Kısa özgeçmiş, transkript ve araştırma ilgisini açıklayan kısa bir metin sunmak.
+    - Projeye katılım ancak lisansüstü programa kayıt yaptırdıktan sonra ayrıca değerlendirilir.
+    - Araştırma konunuzun projeyle uyumu, araştırma veya yayın deneyiminiz ve R ya da Python gibi dillerde programlama becerileriniz proje değerlendirmesinde avantaj sağlar. Bunlar üniversiteye başvuru koşulu değildir.
   candidate_profile_en:
-    - Be enrolled in a master's or PhD programme in statistics, econometrics, mathematics, data science, computer science or a related field.
-    - Have a field of study or thesis topic related to the project.
-    - Have an interest in R or Python programming, machine learning, spatial data analysis or reproducible research.
-    - Provide a short CV, transcript and brief statement of research interests.
+    - The project team considers candidates separately and only after they have enrolled in a graduate programme.
+    - Research interests that align with the project, research or publication experience and programming skills in languages such as R or Python are assets for project selection. They are not requirements for applying to the university.
   scholarship_conditions:
     - TÜBİTAK'ın aynı anda birden fazla projede bursiyer olmaya ilişkin hükümleri uygulanır.
     - BİDEB'den kısmi burs alanlara proje kapsamında ayrıca burs ödemesi yapılamaz.
